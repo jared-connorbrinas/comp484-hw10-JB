@@ -39,7 +39,7 @@ function testHappinessBug() {
   const before = pet_info.happiness;
   const treatBonus = 10;
   // Intentional bug: set a breakpoint on the next line, then change - to +.
-  pet_info.happiness = before - treatBonus;
+  pet_info.happiness = before + treatBonus;
   checkAndUpdatePetInfoInHtml();
   $('#debug-status').text('Happiness: ' + before + ' → ' + pet_info.happiness + ' (expected an increase of 10, capped at 100).');
   console.log('Gengar bug test:', before, pet_info.happiness);
